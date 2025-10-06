@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>RemoteAgent — Runtime OS for AI Agents</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site">
+      <div class="container nav">
+        <div class="brand">
+          <span class="brand-dot"></span>
+          <span>RemoteAgent</span>
+        </div>
+        <nav class="links">
+          <a href="#features">Features</a>
+          <a href="#architecture">Architecture</a>
+          <a href="#use-cases">Use Cases</a>
+          <a href="#docs">Docs</a>
+          <a class="cta" href="#get-started">Get Started</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero grid-bg">
+        <div class="container">
+          <div class="eyebrow">Runtime OS for AI Agents</div>
+          <h1>Persistent sessions. Zero cold starts. Exactly‑once tool calls.</h1>
+          <p>
+            RemoteAgent provides a persistent, containerized execution environment for AI agents, managing
+            lifecycle transitions (Active → Idle → Suspended → Resume), safe cloning of sessions, and an
+            idempotent tool gateway with audit logging.
+          </p>
+          <div class="hero-ctas">
+            <a class="button primary" href="#get-started">Start Free</a>
+            <a class="button" href="#whitepaper">Read the Whitepaper</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="features" class="section">
+        <div class="container">
+          <div class="kpis">
+            <div class="card">
+              <h3>Near‑Zero Latency</h3>
+              <p>Eliminate cold starts with warm, resumable agent sessions.</p>
+            </div>
+            <div class="card">
+              <h3>Cost Efficient</h3>
+              <p>Auto‑suspend idle agents while preserving memory and files.</p>
+            </div>
+            <div class="card">
+              <h3>Enterprise‑Ready</h3>
+              <p>Audit every tool call with exactly‑once execution semantics.</p>
+            </div>
+          </div>
+
+          <div class="features">
+            <div class="feature">
+              <div class="badge">Persistent Sessions</div>
+              <h3>State that survives across interactions</h3>
+              <p>Each agent runs in an isolated container that retains memory, files, and execution context across invocations.</p>
+            </div>
+            <div class="feature">
+              <div class="badge">Suspend / Resume</div>
+              <h3>Warm when active; asleep when idle</h3>
+              <p>Agents transition Active → Idle → Suspended based on activity, restoring instantly on demand.</p>
+            </div>
+            <div class="feature">
+              <div class="badge">Safe Cloning</div>
+              <h3>Fork agents without leaking secrets</h3>
+              <p>Clone code and data while omitting credentials by default; perfect for A/B testing or multi‑tenant copies.</p>
+            </div>
+            <div class="feature">
+              <div class="badge">Tool Gateway</div>
+              <h3>Exactly‑once tool calls with caching</h3>
+              <p>Centralized mediation logs each call and returns cached responses for retries to avoid duplicate side‑effects.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="architecture" class="section">
+        <div class="container two-col">
+          <div>
+            <h2>Architecture</h2>
+            <p class="muted">A session‑aware runtime that behaves like an OS for agents.</p>
+            <ul class="list">
+              <li><span class="dot"></span><div><strong>Session Manager</strong>: Tracks activity and orchestrates lifecycle transitions with configurable timeouts.</div></li>
+              <li><span class="dot"></span><div><strong>Cloning Module</strong>: Copy‑on‑write forks of agent environments excluding secrets.</div></li>
+              <li><span class="dot"></span><div><strong>Tool Gateway</strong>: Authenticates, logs, and deduplicates external tool invocations.</div></li>
+              <li><span class="dot"></span><div><strong>Storage</strong>: RAM for short‑term context; persistent volumes for durable state.</div></li>
+            </ul>
+          </div>
+          <div>
+            <div class="panel">
+              <h3>Session Lifecycle</h3>
+              <p style="color:var(--muted)">Active → Idle → Suspended → Resume. State (memory/files) preserved across transitions.</p>
+              <svg viewBox="0 0 700 220" width="100%" height="220" role="img" aria-label="Session lifecycle diagram">
+                <defs>
+                  <linearGradient id="g1" x1="0" x2="1">
+                    <stop offset="0%" stop-color="var(--primary)"/>
+                    <stop offset="100%" stop-color="var(--accent)"/>
+                  </linearGradient>
+                </defs>
+                <g fill="none" stroke="url(#g1)" stroke-width="2.5">
+                  <rect x="20" y="40" rx="10" width="150" height="60" fill="rgba(122,162,255,0.08)" stroke="url(#g1)"/>
+                  <rect x="200" y="40" rx="10" width="150" height="60" fill="rgba(122,162,255,0.08)" stroke="url(#g1)"/>
+                  <rect x="380" y="40" rx="10" width="150" height="60" fill="rgba(122,162,255,0.08)" stroke="url(#g1)"/>
+                  <rect x="560" y="40" rx="10" width="120" height="60" fill="rgba(122,162,255,0.08)" stroke="url(#g1)"/>
+                  <path d="M170 70 L200 70"/><path d="M350 70 L380 70"/><path d="M530 70 L560 70"/>
+                </g>
+                <g fill="var(--text)" font-family="Inter" font-size="14">
+                  <text x="50" y="75">Active</text>
+                  <text x="230" y="75">Idle</text>
+                  <text x="400" y="75">Suspended</text>
+                  <text x="585" y="75">Resume</text>
+                </g>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="use-cases" class="section">
+        <div class="container">
+          <h2>Use Cases</h2>
+          <div class="features">
+            <div class="feature">
+              <h3>Intelligent Process Automation</h3>
+              <p>Multi‑step workflows over hours or days (e.g., document analysis → ticketing) with persistent context.</p>
+            </div>
+            <div class="feature">
+              <h3>DevOps & IT Automation</h3>
+              <p>Always‑on maintenance or incident response agents that resume state after scheduled pauses.</p>
+            </div>
+            <div class="feature">
+              <h3>Virtual Assistants</h3>
+              <p>Personalized memory and background tasks without rebuilding context on every query.</p>
+            </div>
+            <div class="feature">
+              <h3>Multi‑tenant Agent Replication</h3>
+              <p>Fork existing sessions for new users or tasks without copying secrets.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="get-started" class="section">
+        <div class="container two-col">
+          <div>
+            <h2>Get Started</h2>
+            <p class="muted">Drop‑in runtime APIs for session creation, messaging, cloning, and cleanup. Framework agnostic.</p>
+            <ul class="list">
+              <li><span class="dot"></span><div>Run any framework inside (LangChain, AutoGen, CrewAI, custom).</div></li>
+              <li><span class="dot"></span><div>Self‑host anywhere: on‑prem, cloud, or hybrid.</div></li>
+              <li><span class="dot"></span><div>Observability via structured, per‑call audit logs.</div></li>
+            </ul>
+            <div class="hero-ctas">
+              <a class="button primary" href="#">Request Access</a>
+              <a class="button" href="#whitepaper">Download Whitepaper</a>
+            </div>
+          </div>
+          <div>
+            <div class="panel">
+              <h3>Quick API sketch</h3>
+              <pre style="white-space:pre-wrap; color:var(--muted)">
+POST /sessions           # create agent session
+POST /sessions/:id/msg   # send message / event
+POST /sessions/:id/clone # safe clone (no secrets)
+DELETE /sessions/:id     # cleanup
+              </pre>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container grid">
+        <div>
+          <div class="brand"><span class="brand-dot"></span><span>RemoteAgent</span></div>
+          <p style="margin-top:10px">Runtime OS for orchestrating AI agents at scale.</p>
+        </div>
+        <div>
+          <div style="font-weight:700; margin-bottom:8px">Product</div>
+          <div><a href="#features">Features</a></div>
+          <div><a href="#architecture">Architecture</a></div>
+          <div><a href="#use-cases">Use Cases</a></div>
+        </div>
+        <div>
+          <div style="font-weight:700; margin-bottom:8px">Resources</div>
+          <div><a id="whitepaper" href="RemoteAgent Whitepaper.pdf" target="_blank" rel="noopener">Whitepaper</a></div>
+          <div><a href="Raworc_ A Runtime OS for Orchestrating AI Agents at Scale (1).pdf" target="_blank" rel="noopener">Raworc Paper</a></div>
+        </div>
+      </div>
+    </footer>
+
+    <script src="app.js" defer></script>
+  </body>
+  </html>
